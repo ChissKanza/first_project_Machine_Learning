@@ -14,7 +14,7 @@ Valuing a property quickly and consistently is hard without an expert. This proj
 
 - File: `data/housing_data.csv`, 1,500 houses, 18 columns.
 - The columns follow the naming of the Ames Housing dataset (`GrLivArea`, `OverallQual`, `Neighborhood`, ...).
-- **Source:** _to be confirmed by the author (course-provided dataset)._
+- **Source:** dataset provided for the course. The column names follow Ames Housing, but the values behave like synthetic data: living area is not correlated with the number of rooms (r = −0.01), whereas in real housing data the two are strongly linked.
 
 ## What the app does
 
@@ -48,7 +48,7 @@ Scores on a held-out test set (20 % of the data), from `models/metadata.json`:
 
 ## Limitations
 
-- **Building type classification does not beat a trivial baseline.** 59 % of the houses are `1Fam`, so always answering `1Fam` already scores about 59 % accuracy, the same as the best model (58.7 %). The classes are imbalanced (887 `1Fam` against 74 `Twnhs`), and the features describe size and quality more than layout. This part is kept as a learning exercise, not as a usable model.
+- **Building type cannot be predicted from this dataset.** 59 % of the houses are `1Fam`, so always answering `1Fam` already scores about 59 % accuracy, the same as the best model (58.7 %). A later check with 5-fold cross-validation confirms the cause: with class weights, random forest, gradient boosting and logistic regression all reach a balanced accuracy of about 0.20, which is chance level for 5 classes. The building type is independent of every feature (average surface, lot area, quality and price are nearly identical across the 5 types). No model can learn it here; the classification page is kept to show the method, not as a usable model.
 - 1,500 rows is a small dataset; scores may vary on new data.
 - Prices are in US dollars and follow the dataset, not any real local market.
 
@@ -81,7 +81,7 @@ The trained models are kept in the repository on purpose: the online demo loads 
 
 ## Possible improvements
 
-- Address class imbalance for the classification task (class weights, resampling).
+- Retrain the classification task on the real Ames Housing data, where building type does depend on the features.
 - Add simple tests for `utils.py`.
 - Try gradient boosting models for the regression task.
 
