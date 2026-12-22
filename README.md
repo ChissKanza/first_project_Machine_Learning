@@ -4,7 +4,7 @@ A machine learning project that estimates a house's **sale price** (regression) 
 
 **Live demo:** https://firstprojectmachinelearning-krts4d3unkfpcjz6irvtgt.streamlit.app/
 
-Author: Christian Mugeni Kanza, Master's in AI & Data Science (course project).
+Author: Christian Mugeni Kanza.
 
 ## The problem
 
@@ -14,7 +14,7 @@ Valuing a property quickly and consistently is hard without an expert. This proj
 
 - File: `data/housing_data.csv`, 1,500 houses, 18 columns.
 - The columns follow the naming of the Ames Housing dataset (`GrLivArea`, `OverallQual`, `Neighborhood`, ...).
-- **Source:** dataset provided for the course. The column names follow Ames Housing, but the values behave like synthetic data: living area is not correlated with the number of rooms (r = −0.01), whereas in real housing data the two are strongly linked.
+- **Source:** dataset provided with the exercise. The column names follow Ames Housing, but the values behave like synthetic data: living area is not correlated with the number of rooms (r = −0.01), whereas in real housing data the two are strongly linked.
 
 ## What the app does
 

@@ -1,7 +1,7 @@
 """
 PRÉDICTION INTELLIGENTE IMMOBILIÈRE
 Application Streamlit Professionnelle
-MUGENI KANZA CHRISTIAN | Master IA | Intelligence Artificielle
+MUGENI KANZA CHRISTIAN | Data Science | Intelligence Artificielle
 """
 
 import streamlit as st
@@ -1010,7 +1010,7 @@ st.markdown("""
     ✦ Développé par ✦
   </div>
   <div class="footer-name">MUGENI KANZA CHRISTIAN</div>
-  <div class="footer-title">Master Intelligence Artificielle</div>
+  <div class="footer-title">Ingénieur électricien · Data Science</div>
   <div class="footer-filiere">Filière : Intelligence Artificielle &nbsp;|&nbsp; Machine Learning & Data Science</div>
   <div style="margin-top:1rem; font-family:'Space Mono',monospace; font-size:0.6rem;
               color:rgba(232,237,242,0.25); letter-spacing:0.1em;">

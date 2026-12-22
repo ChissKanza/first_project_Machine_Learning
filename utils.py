@@ -1,6 +1,6 @@
 """
 utils.py - Utilitaires pour Immo Predictor
-MUGENI KANZA CHRISTIAN | Master IA | Intelligence Artificielle
+MUGENI KANZA CHRISTIAN | Data Science | Intelligence Artificielle
 """
 
 import joblib
