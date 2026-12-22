@@ -1,74 +1,90 @@
-# 🏛️ Prédiction Intelligente Immobilière — Immo Predictor
+# Immo Predictor: house price and building type prediction
 
-**MUGENI KANZA CHRISTIAN | Master IA | Intelligence Artificielle**
+A machine learning project that estimates a house's **sale price** (regression) and predicts its **building type** (classification), served through a Streamlit web app.
 
----
+**Live demo:** https://firstprojectmachinelearning-krts4d3unkfpcjz6irvtgt.streamlit.app/
 
-## 📁 Structure du Projet
+Author: Christian Mugeni Kanza, Master's in AI & Data Science (course project).
 
-```
-CHRISTIAN_MUGENI_KANZA/
-├── app.py                          # Application Streamlit principale
-├── utils.py                        # Utilitaires et fonctions auxiliaires
-├── requirements.txt                # Dépendances Python
-├── README.md                       # Ce fichier
-├── MUGENI_KANZA_CHRISTIAN_Notebook.ipynb   # Notebook ML complet
-├── Rapport_Academique_MUGENI_KANZA_CHRISTIAN.pdf
-├── models/
-│   ├── dt_regressor.pkl            # Decision Tree Regressor (pipeline)
-│   ├── rf_regressor.pkl            # Random Forest Regressor (pipeline)
-│   ├── svm_classifier.pkl          # SVM Classifier (pipeline)
-│   ├── rfc_classifier.pkl          # RF Classifier (pipeline)
-│   ├── label_encoder.pkl           # LabelEncoder BldgType
-│   └── metadata.json               # Métriques et paramètres
-└── data/
-    ├── housing_data.csv             # Dataset (1500 observations)
-    └── plots/                       # Visualisations EDA
-```
+## The problem
 
----
+Valuing a property quickly and consistently is hard without an expert. This project tests how far simple, explainable models can go with 15 common features (surface, rooms, quality, year built, garage, neighbourhood, etc.).
 
-## 🚀 Lancement Local
+## Data
+
+- File: `data/housing_data.csv`, 1,500 houses, 18 columns.
+- The columns follow the naming of the Ames Housing dataset (`GrLivArea`, `OverallQual`, `Neighborhood`, ...).
+- **Source:** _to be confirmed by the author (course-provided dataset)._
+
+## What the app does
+
+The app (`app.py`) has four pages:
+
+1. **Price prediction:** enter a house's features and get an estimated price.
+2. **Classification:** predict the building type (`1Fam`, `2fmCon`, `Duplex`, `Twnhs`, `TwnhsE`).
+3. **Analytics dashboard:** explore the dataset.
+4. **Model report:** metrics and parameters of the trained models.
+
+## Method
+
+The notebook `prediction_intelligente_ immobiliere_Notebook.ipynb` covers the full workflow:
+
+1. Exploratory analysis (distributions, correlations, missing values).
+2. Pre-processing in scikit-learn `Pipeline`s (numeric and categorical features).
+3. Model selection with `GridSearchCV` and cross-validation.
+4. Saving the best models to `models/`.
+
+## Results
+
+Scores on a held-out test set (20 % of the data), from `models/metadata.json`:
+
+| Task | Model | Metric | Score |
+|---|---|---|---|
+| Regression | Random Forest | R² | **0.803** |
+| Regression | Random Forest | MAE | about $14,800 |
+| Regression | Decision Tree | R² | 0.604 |
+| Classification | Random Forest | Accuracy / F1 | 0.587 / 0.44 |
+| Classification | SVM | Accuracy / F1 | 0.470 / 0.42 |
+
+## Limitations
+
+- **Building type classification does not beat a trivial baseline.** 59 % of the houses are `1Fam`, so always answering `1Fam` already scores about 59 % accuracy, the same as the best model (58.7 %). The classes are imbalanced (887 `1Fam` against 74 `Twnhs`), and the features describe size and quality more than layout. This part is kept as a learning exercise, not as a usable model.
+- 1,500 rows is a small dataset; scores may vary on new data.
+- Prices are in US dollars and follow the dataset, not any real local market.
+
+## Run it locally
 
 ```bash
-# 1. Installer les dépendances
+git clone https://github.com/ChissKanza/first_project_Machine_Learning.git
+cd first_project_Machine_Learning
+python -m venv .venv
+# Windows: .venv\Scripts\activate    macOS/Linux: source .venv/bin/activate
 pip install -r requirements.txt
-
-# 2. Lancer l'application
 streamlit run app.py
 ```
 
-L'application sera disponible sur http://localhost:8501
+The app opens at http://localhost:8501.
 
----
+## Project structure
 
-## ☁️ Déploiement Streamlit Cloud
+```
+app.py                     Streamlit app (4 pages)
+utils.py                   model loading, prediction and price formatting
+prediction_intelligente_ immobiliere_Notebook.ipynb   full ML notebook
+requirements.txt           Python dependencies
+data/housing_data.csv      dataset
+data/plots/                figures from the analysis
+models/                    trained models (.pkl) and metadata.json
+```
 
-### ** Lien du test de l'app : ** https://firstprojectmachinelearning-krts4d3unkfpcjz6irvtgt.streamlit.app/ 
+The trained models are kept in the repository on purpose: the online demo loads them directly.
 
----
+## Possible improvements
 
-## 📊 Performances des Modèles
+- Address class imbalance for the classification task (class weights, resampling).
+- Add simple tests for `utils.py`.
+- Try gradient boosting models for the regression task.
 
-| Tâche | Modèle | Métrique | Score |
-|-------|--------|----------|-------|
-| Régression | Random Forest | R² | **0.803** |
-| Régression | Random Forest | MAE | **~14 800 $** |
-| Régression | Decision Tree | R² | 0.604 |
-| Classification | RF Classifier | Accuracy | **58.7%** |
-| Classification | SVM | Accuracy | 47.0% |
+## License
 
----
-
-## 🔧 Technologies
-
-- **Python 3.10+**
-- **pandas, numpy** — Manipulation de données
-- **matplotlib, seaborn** — Visualisations
-- **scikit-learn** — ML (Pipeline, GridSearchCV, RF, SVM)
-- **streamlit** — Application web
-- **joblib** — Sérialisation des modèles
-
----
-
-*© MUGENI KANZA CHRISTIAN — Master Intelligence Artificielle*
+MIT, see [LICENSE](LICENSE).
